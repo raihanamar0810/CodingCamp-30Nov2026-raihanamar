@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dashboard-grid">
+
+    <!-- Greeting Widget -->
+    <section class="widget widget-greeting">
+      <h2>Welcome</h2>
+      <span id="greeting-text" class="greeting-text"></span>
+      <span id="current-time" class="time-display"></span>
+      <span id="current-date" class="date-display"></span>
+    </section>
+
+    <!-- Timer Widget -->
+    <section class="widget widget-timer">
+      <h2>Focus Timer</h2>
+      <div id="timer-display" class="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="btn-start">Start</button>
+        <button id="btn-stop">Stop</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+    </section>
+
+    <!-- Todo Widget -->
+    <section class="widget widget-todo">
+      <h2>To-Do List</h2>
+      <form id="todo-form" class="todo-form">
+        <input type="text" id="todo-input" placeholder="Add a new task…" autocomplete="off" />
+        <button type="submit" id="btn-add-task">Add</button>
+      </form>
+      <ul id="todo-list"></ul>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section class="widget widget-links">
+      <h2>Quick Links</h2>
+      <div class="links-form">
+        <input type="text" id="link-label" placeholder="Label" autocomplete="off" />
+        <input type="url"  id="link-url"   placeholder="https://…" autocomplete="off" />
+        <button id="btn-add-link">Add</button>
+      </div>
+      <div id="links-container"></div>
+    </section>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

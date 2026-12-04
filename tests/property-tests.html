@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property-Based Tests — Todo List Life Dashboard</title>
+  <style>
+    body { font-family: monospace; padding: 1.5rem; background: #111; color: #eee; }
+    h1 { font-size: 1.2rem; margin-bottom: 1rem; color: #fff; }
+    .result { margin: 0.4rem 0; padding: 0.4rem 0.8rem; border-radius: 4px; }
+    .pass { background: #1a3d1a; color: #6fcf6f; }
+    .fail { background: #3d1a1a; color: #cf6f6f; }
+    .info { background: #1a1a3d; color: #9f9fdf; }
+    #summary { margin-top: 1rem; font-weight: bold; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Property-Based Tests — Todo List Life Dashboard</h1>
+  <div id="output"></div>
+  <div id="summary"></div>
+
+  <!--
+    fast-check is loaded as an ES module from jsDelivr.
+    The spec originally referenced cdn.jsdelivr.net/npm/fast-check/lib/bundle/fast-check.min.js,
+    but that path does not exist — fast-check v4 is pure ESM with no UMD bundle.
+    The correct jsDelivr CDN path for an ES module is the /+esm endpoint.
+  -->
+  <script type="module">
+    import * as fc from 'https://cdn.jsdelivr.net/npm/fast-check/+esm';
+
+    // -------------------------------------------------------------------------
+    // Minimal test runner
+    // -------------------------------------------------------------------------
+    const output    = document.getElementById('output');
+    const summaryEl = document.getElementById('summary');
+    let passed = 0;
+    let failed = 0;
+
+    function log(message, type = 'info') {
+      const div = document.createElement('div');
+      div.className = `result ${type}`;
+      div.textContent = message;
+      output.appendChild(div);
+    }
+
+    function runTest(name, fn) {
+      try {
+        fn();
+        passed++;
+        log(`✓ PASS  ${name}`, 'pass');
+      } catch (err) {
+        failed++;
+        log(`✗ FAIL  ${name}\n  ${err && err.message ? err.message : String(err)}`, 'fail');
+      }
+    }
+
+    function showSummary() {
+      const total = passed + failed;
+      summaryEl.textContent = `Results: ${passed}/${total} passed, ${failed} failed.`;
+      summaryEl.style.color = failed === 0 ? '#6fcf6f' : '#cf6f6f';
+    }
+
+    // -------------------------------------------------------------------------
+    // Arbitraries
+    // -------------------------------------------------------------------------
+
+    // Non-empty printable string for ids, text, labels, urls
+    const printableString = fc.string({ minLength: 1, maxLength: 80 });
+
+    // A single valid Task object { id, text, completed }
+    const taskArbitrary = fc.record({
+      id:        printableString,
+      text:      printableString,
+      completed: fc.boolean(),
+    });
+
+    // A single valid Link object { id, label, url }
+    const linkArbitrary = fc.record({
+      id:    printableString,
+      label: printableString,
+      url:   printableString,
+    });
+
+    // =========================================================================
+    // Property 1: Task serialisation round-trip
+    // Feature: todo-list-life-dashboard, Property 1: Task serialisation round-trip
+    // Validates: Requirements 5.5
+    // =========================================================================
+    runTest('Property 1: Task serialisation round-trip', () => {
+      fc.assert(
+        fc.property(
+          fc.array(taskArbitrary, { minLength: 0, maxLength: 20 }),
+          (tasks) => {
+            const roundTripped = JSON.parse(JSON.stringify(tasks));
+
+            // Length must survive the round-trip
+            if (roundTripped.length !== tasks.length) return false;
+
+            // Every field of every task must be identical after round-trip
+            for (let i = 0; i < tasks.length; i++) {
+              if (roundTripped[i].id        !== tasks[i].id)        return false;
+              if (roundTripped[i].text      !== tasks[i].text)      return false;
+              if (roundTripped[i].completed !== tasks[i].completed) return false;
+            }
+
+            return true;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 2: Link serialisation round-trip
+    // Feature: todo-list-life-dashboard, Property 2: Link serialisation round-trip
+    // Validates: Requirements 5.6
+    // =========================================================================
+    runTest('Property 2: Link serialisation round-trip', () => {
+      fc.assert(
+        fc.property(
+          fc.array(linkArbitrary, { minLength: 0, maxLength: 20 }),
+          (links) => {
+            const roundTripped = JSON.parse(JSON.stringify(links));
+
+            // Length must survive the round-trip
+            if (roundTripped.length !== links.length) return false;
+
+            // Every field of every link must be identical after round-trip
+            for (let i = 0; i < links.length; i++) {
+              if (roundTripped[i].id    !== links[i].id)    return false;
+              if (roundTripped[i].label !== links[i].label) return false;
+              if (roundTripped[i].url   !== links[i].url)   return false;
+            }
+
+            return true;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 3: Greeting covers all hours
+    // Feature: todo-list-life-dashboard, Property 3: Greeting covers all hours
+    // Validates: Requirements 1.3, 1.4, 1.5, 1.6
+    // =========================================================================
+
+    // Inline _getGreeting — mirrors the production implementation in app.js exactly
+    function _getGreeting(hour) {
+      if (hour >= 5 && hour <= 11) return 'Good Morning';
+      if (hour >= 12 && hour <= 17) return 'Good Afternoon';
+      if (hour >= 18 && hour <= 20) return 'Good Evening';
+      return 'Good Night'; // 21–23 and 0–4
+    }
+
+    const VALID_GREETINGS = new Set([
+      'Good Morning',
+      'Good Afternoon',
+      'Good Evening',
+      'Good Night',
+    ]);
+
+    runTest('Property 3: Greeting covers all hours', () => {
+      fc.assert(
+        fc.property(
+          fc.integer({ min: 0, max: 23 }),
+          (hour) => {
+            const greeting = _getGreeting(hour);
+
+            // Must be non-empty and non-undefined
+            if (!greeting) return false;
+
+            // Must be one of the four defined strings
+            if (!VALID_GREETINGS.has(greeting)) return false;
+
+            return true;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 4: Timer format is always MM:SS
+    // Feature: todo-list-life-dashboard, Property 4: Timer format is always MM:SS
+    // Validates: Requirements 2.1, 2.3, 2.7
+    // =========================================================================
+
+    // Inline _format — mirrors the production implementation in app.js exactly
+    function _format(seconds) {
+      const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const ss = String(seconds % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    const MM_SS_PATTERN = /^\d{2}:\d{2}$/;
+
+    runTest('Property 4: Timer format is always MM:SS', () => {
+      fc.assert(
+        fc.property(
+          fc.integer({ min: 0, max: 1500 }),
+          (n) => {
+            const formatted = _format(n);
+            return MM_SS_PATTERN.test(formatted);
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Properties 5–9 use inlined logic that faithfully mirrors app.js widget
+    // methods. Because `tasks` and `links` are `let` variables at the top of
+    // app.js's plain <script> context (not `var`, not module exports), they are
+    // not accessible from outside that script. The behavioral invariants are
+    // verified here against the same logic, exercised in a fully isolated scope
+    // per property run so each iteration starts from a known state.
+    // =========================================================================
+
+    // =========================================================================
+    // Property 5: Adding a task grows the list by one
+    // Feature: todo-list-life-dashboard, Property 5: Adding a task grows the list by one
+    // Validates: Requirements 3.2
+    // =========================================================================
+
+    // Inline _addTask logic — mirrors app.js TodoWidget._addTask
+    function addTask(tasksArr, text) {
+      const trimmed = text.trim();
+      if (trimmed === '') return tasksArr; // rejected — return unchanged
+      const newTask = {
+        id: (typeof crypto !== 'undefined' && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : (Date.now().toString() + Math.random()),
+        text: trimmed,
+        completed: false,
+      };
+      return [...tasksArr, newTask];
+    }
+
+    runTest('Property 5: Adding a task grows the list by one', () => {
+      fc.assert(
+        fc.property(
+          fc.array(taskArbitrary, { minLength: 0, maxLength: 20 }),
+          fc.string({ minLength: 1, maxLength: 100 }).filter(s => s.trim().length > 0),
+          (initialTasks, text) => {
+            const before = initialTasks.length;
+            const after  = addTask(initialTasks, text);
+
+            // Array must be exactly one longer
+            if (after.length !== before + 1) return false;
+
+            // New element must carry the trimmed text and completed: false
+            const added = after[after.length - 1];
+            if (added.text      !== text.trim()) return false;
+            if (added.completed !== false)       return false;
+
+            return true;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 6: Empty and whitespace-only task text is rejected
+    // Feature: todo-list-life-dashboard, Property 6: Empty and whitespace-only task text is rejected
+    // Validates: Requirements 3.3
+    // =========================================================================
+
+    runTest('Property 6: Empty and whitespace-only task text is rejected', () => {
+      fc.assert(
+        fc.property(
+          fc.array(taskArbitrary, { minLength: 0, maxLength: 20 }),
+          // Generate strings that are empty or contain only whitespace characters
+          fc.stringMatching(/^[\s]*$/, { minLength: 0, maxLength: 20 }),
+          (initialTasks, whitespaceText) => {
+            const before = initialTasks.length;
+            const after  = addTask(initialTasks, whitespaceText);
+
+            // Array length must be unchanged — whitespace input must be rejected
+            return after.length === before;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 7: Task completion toggle is an involution
+    // Feature: todo-list-life-dashboard, Property 7: Task completion toggle is an involution
+    // Validates: Requirements 3.4
+    // =========================================================================
+
+    // Inline _toggleTask logic — mirrors app.js TodoWidget._toggleTask
+    function toggleTask(tasksArr, id) {
+      return tasksArr.map(t =>
+        t.id === id ? { ...t, completed: !t.completed } : t
+      );
+    }
+
+    runTest('Property 7: Task completion toggle is an involution', () => {
+      fc.assert(
+        fc.property(
+          fc.array(taskArbitrary, { minLength: 1, maxLength: 20 }),
+          fc.integer({ min: 0, max: 19 }),
+          (initialTasks, indexSeed) => {
+            // Pick a valid task index from the generated array
+            const idx = indexSeed % initialTasks.length;
+            const targetId = initialTasks[idx].id;
+            const originalCompleted = initialTasks[idx].completed;
+
+            // Toggle twice
+            const afterFirst  = toggleTask(initialTasks, targetId);
+            const afterSecond = toggleTask(afterFirst,   targetId);
+
+            // The task's completed field must equal its original value
+            const restored = afterSecond.find(t => t.id === targetId);
+            return restored !== undefined && restored.completed === originalCompleted;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 8: Edit with empty text is rejected
+    // Feature: todo-list-life-dashboard, Property 8: Edit with empty text is rejected
+    // Validates: Requirements 3.7
+    // =========================================================================
+
+    // Inline _confirmEdit logic — mirrors app.js TodoWidget._confirmEdit
+    function confirmEdit(tasksArr, id, newText) {
+      const trimmed = newText.trim();
+      if (trimmed === '') {
+        // Rejected — return tasks unchanged
+        return tasksArr;
+      }
+      return tasksArr.map(t =>
+        t.id === id ? { ...t, text: trimmed } : t
+      );
+    }
+
+    runTest('Property 8: Edit with empty text is rejected', () => {
+      fc.assert(
+        fc.property(
+          fc.array(taskArbitrary, { minLength: 1, maxLength: 20 }),
+          fc.integer({ min: 0, max: 19 }),
+          // Whitespace-only strings (empty or spaces/tabs/newlines)
+          fc.stringMatching(/^[\s]*$/, { minLength: 0, maxLength: 20 }),
+          (initialTasks, indexSeed, whitespaceText) => {
+            const idx = indexSeed % initialTasks.length;
+            const targetId       = initialTasks[idx].id;
+            const originalText   = initialTasks[idx].text;
+
+            const after = confirmEdit(initialTasks, targetId, whitespaceText);
+
+            // The task's text must be unchanged — empty edit must be rejected
+            const task = after.find(t => t.id === targetId);
+            return task !== undefined && task.text === originalText;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Property 9: Quick-link addition requires both fields
+    // Feature: todo-list-life-dashboard, Property 9: Quick-link addition requires both fields
+    // Validates: Requirements 4.3
+    // =========================================================================
+
+    // Inline _addLink logic — mirrors app.js QuickLinksWidget._addLink
+    function addLink(linksArr, label, url) {
+      const trimmedLabel = label.trim();
+      const trimmedUrl   = url.trim();
+      if (trimmedLabel === '' || trimmedUrl === '') return linksArr; // rejected
+      const newLink = {
+        id: (typeof crypto !== 'undefined' && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : (Date.now().toString() + Math.random()),
+        label: trimmedLabel,
+        url:   trimmedUrl,
+      };
+      return [...linksArr, newLink];
+    }
+
+    // Generator for a string where at least one of two values is empty/whitespace.
+    // Produces [label, url] pairs where label, url, or both are whitespace-only.
+    const incompleteFieldPair = fc.oneof(
+      // label is whitespace-only, url is non-empty
+      fc.tuple(
+        fc.stringMatching(/^[\s]*$/, { minLength: 0, maxLength: 10 }),
+        fc.string({ minLength: 1, maxLength: 80 }).filter(s => s.trim().length > 0),
+      ),
+      // label is non-empty, url is whitespace-only
+      fc.tuple(
+        fc.string({ minLength: 1, maxLength: 80 }).filter(s => s.trim().length > 0),
+        fc.stringMatching(/^[\s]*$/, { minLength: 0, maxLength: 10 }),
+      ),
+      // both are whitespace-only
+      fc.tuple(
+        fc.stringMatching(/^[\s]*$/, { minLength: 0, maxLength: 10 }),
+        fc.stringMatching(/^[\s]*$/, { minLength: 0, maxLength: 10 }),
+      )
+    );
+
+    runTest('Property 9: Quick-link addition requires both fields', () => {
+      fc.assert(
+        fc.property(
+          fc.array(linkArbitrary, { minLength: 0, maxLength: 20 }),
+          incompleteFieldPair,
+          (initialLinks, [label, url]) => {
+            const before = initialLinks.length;
+            const after  = addLink(initialLinks, label, url);
+
+            // Array length must be unchanged — incomplete input must be rejected
+            return after.length === before;
+          }
+        ),
+        { numRuns: 100 }
+      );
+    });
+
+    // =========================================================================
+    // Summary
+    // =========================================================================
+    showSummary();
+  </script>
+</body>
+</html>

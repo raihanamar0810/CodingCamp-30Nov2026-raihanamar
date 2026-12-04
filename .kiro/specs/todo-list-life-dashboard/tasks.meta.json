@@ -1,0 +1,307 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for Link serialisation round-trip (Property 2)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796305170492
+    }
+  },
+  "executionHistory": {
+    "1. Scaffold project files and HTML structure": [
+      {
+        "executionId": "77c9dc04-e09d-48bd-9bf3-6e0cd31a106c",
+        "chatSessionId": "sess_45272b09-95d5-43be-beb6-a84b81318827",
+        "timestamp": 1796304041554
+      },
+      {
+        "executionId": "77c9dc04-e09d-48bd-9bf3-6e0cd31a106c",
+        "chatSessionId": "sess_45272b09-95d5-43be-beb6-a84b81318827",
+        "timestamp": 1796304097989
+      },
+      {
+        "executionId": "8c58054a-bef6-4b78-9a29-cf44eec7caf0",
+        "chatSessionId": "sess_74644338-58ae-42f2-ad15-095d296c3e5f",
+        "timestamp": 1796305439586
+      },
+      {
+        "executionId": "8c58054a-bef6-4b78-9a29-cf44eec7caf0",
+        "chatSessionId": "sess_74644338-58ae-42f2-ad15-095d296c3e5f",
+        "timestamp": 1796305546629
+      }
+    ],
+    "2.1 Write the `StorageManager` object in `js/app.js`": [
+      {
+        "executionId": "eafcd19e-67f5-42e4-931b-6359ba9cce54",
+        "chatSessionId": "sess_22c5fd97-bc78-4fc1-88f4-81beb5d62be0",
+        "timestamp": 1796304183303
+      },
+      {
+        "executionId": "eafcd19e-67f5-42e4-931b-6359ba9cce54",
+        "chatSessionId": "sess_22c5fd97-bc78-4fc1-88f4-81beb5d62be0",
+        "timestamp": 1796304233544
+      },
+      {
+        "executionId": "349714c5-d568-4689-9083-1a37eef8de8c",
+        "chatSessionId": "sess_32e2a382-af7b-49ef-98e5-02b75659ed58",
+        "timestamp": 1796305591900
+      },
+      {
+        "executionId": "349714c5-d568-4689-9083-1a37eef8de8c",
+        "chatSessionId": "sess_32e2a382-af7b-49ef-98e5-02b75659ed58",
+        "timestamp": 1796305629007
+      }
+    ],
+    "3. Implement GreetingWidget": [
+      {
+        "executionId": "05c9d4e0-0a94-480a-a92a-eb17cab8e357",
+        "chatSessionId": "sess_d161e66b-0815-4e2b-bcc0-4b405db278ec",
+        "timestamp": 1796304259771
+      },
+      {
+        "executionId": "ed760f98-49d3-46dc-b1d5-1981a9e2a767",
+        "chatSessionId": "sess_32f6f31a-877d-4707-8c24-e7f10ef423c9",
+        "timestamp": 1796380427278
+      },
+      {
+        "executionId": "ed760f98-49d3-46dc-b1d5-1981a9e2a767",
+        "chatSessionId": "sess_32f6f31a-877d-4707-8c24-e7f10ef423c9",
+        "timestamp": 1796380505082
+      },
+      {
+        "executionId": "ce695f56-43aa-4a03-9d2f-d2ee12101fb3",
+        "chatSessionId": "sess_7dafd3b0-c0c8-4ea2-84d4-bff428784e90",
+        "timestamp": 1796380634193
+      },
+      {
+        "executionId": "ce695f56-43aa-4a03-9d2f-d2ee12101fb3",
+        "chatSessionId": "sess_7dafd3b0-c0c8-4ea2-84d4-bff428784e90",
+        "timestamp": 1796380777362
+      }
+    ],
+    "3.1 Write the `GreetingWidget` object in `js/app.js`": [
+      {
+        "executionId": "05c9d4e0-0a94-480a-a92a-eb17cab8e357",
+        "chatSessionId": "sess_d161e66b-0815-4e2b-bcc0-4b405db278ec",
+        "timestamp": 1796304277358
+      },
+      {
+        "executionId": "ed760f98-49d3-46dc-b1d5-1981a9e2a767",
+        "chatSessionId": "sess_32f6f31a-877d-4707-8c24-e7f10ef423c9",
+        "timestamp": 1796380471781
+      },
+      {
+        "executionId": "ed760f98-49d3-46dc-b1d5-1981a9e2a767",
+        "chatSessionId": "sess_32f6f31a-877d-4707-8c24-e7f10ef423c9",
+        "timestamp": 1796380504515
+      }
+    ],
+    "2.2 Write property test for Task serialisation round-trip (Property 1)": [
+      {
+        "executionId": "51f49177-8b07-4290-8139-bf6f743978d7",
+        "chatSessionId": "sess_5b2f3ff7-bace-49ec-aa8d-b3e79404473b",
+        "timestamp": 1796304364646
+      },
+      {
+        "executionId": "51f49177-8b07-4290-8139-bf6f743978d7",
+        "chatSessionId": "sess_5b2f3ff7-bace-49ec-aa8d-b3e79404473b",
+        "timestamp": 1796305100633
+      },
+      {
+        "executionId": "a0409499-43d5-486a-8f36-6f582d15f9fe",
+        "chatSessionId": "sess_529e77a7-753e-444b-8a58-a11c3cc5bc17",
+        "timestamp": 1796305687634
+      }
+    ],
+    "2.3 Write property test for Link serialisation round-trip (Property 2)": [
+      {
+        "executionId": "c186b5e3-c66e-4898-8768-da9ac2040f34",
+        "chatSessionId": "sess_c99d1d69-011b-43ed-81de-e25d5feb3efc",
+        "timestamp": 1796305119594
+      },
+      {
+        "executionId": "c186b5e3-c66e-4898-8768-da9ac2040f34",
+        "chatSessionId": "sess_c99d1d69-011b-43ed-81de-e25d5feb3efc",
+        "timestamp": 1796305187889
+      },
+      {
+        "executionId": "a40ec595-9b6c-4221-8f6b-5bf9c4403fc6",
+        "chatSessionId": "sess_be3af366-a2b5-494d-a607-dfc8cc40c251",
+        "timestamp": 1796305751046
+      },
+      {
+        "executionId": "a40ec595-9b6c-4221-8f6b-5bf9c4403fc6",
+        "chatSessionId": "sess_be3af366-a2b5-494d-a607-dfc8cc40c251",
+        "timestamp": 1796305759047
+      }
+    ],
+    "2. Implement StorageManager": [
+      {
+        "executionId": "f6e3a1bc-8d13-4624-bebc-18378e5a27ec",
+        "chatSessionId": "sess_73f3ead4-ba83-47c8-878f-9325df0f0b77",
+        "timestamp": 1796305233348
+      },
+      {
+        "executionId": "f6e3a1bc-8d13-4624-bebc-18378e5a27ec",
+        "chatSessionId": "sess_73f3ead4-ba83-47c8-878f-9325df0f0b77",
+        "timestamp": 1796305289606
+      }
+    ],
+    "4.1 Write the `TimerWidget` object in `js/app.js`": [
+      {
+        "executionId": "060ac198-f3d9-4230-bbe4-b9c0de5fa424",
+        "chatSessionId": "sess_25b6caf0-ff5c-43a0-bc0e-5efbac3015f9",
+        "timestamp": 1796380867153
+      },
+      {
+        "executionId": "060ac198-f3d9-4230-bbe4-b9c0de5fa424",
+        "chatSessionId": "sess_25b6caf0-ff5c-43a0-bc0e-5efbac3015f9",
+        "timestamp": 1796380935611
+      }
+    ],
+    "4. Implement TimerWidget": [
+      {
+        "executionId": "060ac198-f3d9-4230-bbe4-b9c0de5fa424",
+        "chatSessionId": "sess_25b6caf0-ff5c-43a0-bc0e-5efbac3015f9",
+        "timestamp": 1796380936476
+      }
+    ],
+    "5. Implement TodoWidget": [
+      {
+        "executionId": "34ef2e6c-178d-4dcf-8477-eea8492a8b41",
+        "chatSessionId": "sess_c7f74667-358b-405f-b0a7-c5a099ad41fe",
+        "timestamp": 1796381061565
+      },
+      {
+        "executionId": "34ef2e6c-178d-4dcf-8477-eea8492a8b41",
+        "chatSessionId": "sess_c7f74667-358b-405f-b0a7-c5a099ad41fe",
+        "timestamp": 1796381234929
+      }
+    ],
+    "5.1 Write the `TodoWidget` object in `js/app.js`": [
+      {
+        "executionId": "34ef2e6c-178d-4dcf-8477-eea8492a8b41",
+        "chatSessionId": "sess_c7f74667-358b-405f-b0a7-c5a099ad41fe",
+        "timestamp": 1796381070548
+      },
+      {
+        "executionId": "34ef2e6c-178d-4dcf-8477-eea8492a8b41",
+        "chatSessionId": "sess_c7f74667-358b-405f-b0a7-c5a099ad41fe",
+        "timestamp": 1796381234028
+      }
+    ],
+    "6.1 Write the `QuickLinksWidget` object in `js/app.js`": [
+      {
+        "executionId": "5be7085f-b40a-49bb-98d6-b7944ccfb66b",
+        "chatSessionId": "sess_2d9ac7af-9a8c-41e1-90d5-7240fe99c7d8",
+        "timestamp": 1796381331794
+      },
+      {
+        "executionId": "5be7085f-b40a-49bb-98d6-b7944ccfb66b",
+        "chatSessionId": "sess_2d9ac7af-9a8c-41e1-90d5-7240fe99c7d8",
+        "timestamp": 1796381455584
+      }
+    ],
+    "6. Implement QuickLinksWidget": [
+      {
+        "executionId": "5be7085f-b40a-49bb-98d6-b7944ccfb66b",
+        "chatSessionId": "sess_2d9ac7af-9a8c-41e1-90d5-7240fe99c7d8",
+        "timestamp": 1796381456568
+      }
+    ],
+    "7. Checkpoint — wire all widget inits and verify basic functionality": [
+      {
+        "executionId": "b9defcdc-ea40-4209-92f5-9a8b48f42103",
+        "chatSessionId": "sess_ac8e36bb-c700-4472-a4a5-f0a556e72e75",
+        "timestamp": 1796381544906
+      },
+      {
+        "executionId": "b9defcdc-ea40-4209-92f5-9a8b48f42103",
+        "chatSessionId": "sess_ac8e36bb-c700-4472-a4a5-f0a556e72e75",
+        "timestamp": 1796381609161
+      }
+    ],
+    "8. Implement CSS layout and responsive design": [
+      {
+        "executionId": "e4cce475-a6b8-486b-9aa8-f6ef72c99d99",
+        "chatSessionId": "sess_4638fb1a-0abb-4d3c-a905-40031b02b85e",
+        "timestamp": 1796381686898
+      },
+      {
+        "executionId": "e4cce475-a6b8-486b-9aa8-f6ef72c99d99",
+        "chatSessionId": "sess_4638fb1a-0abb-4d3c-a905-40031b02b85e",
+        "timestamp": 1796381878537
+      }
+    ],
+    "8.1 Write CSS custom properties and base styles in `css/style.css`": [
+      {
+        "executionId": "f96e2c1d-7e6e-4021-88e4-e1f5762e2386",
+        "chatSessionId": "sess_a5198631-40d6-4c8c-aa39-f38da0973504",
+        "timestamp": 1796382008140
+      },
+      {
+        "executionId": "f96e2c1d-7e6e-4021-88e4-e1f5762e2386",
+        "chatSessionId": "sess_a5198631-40d6-4c8c-aa39-f38da0973504",
+        "timestamp": 1796382043165
+      }
+    ],
+    "8.2 Implement the dashboard grid and widget card styles": [
+      {
+        "executionId": "e122f5a4-6226-4ab2-8e29-990cfa4be811",
+        "chatSessionId": "sess_3f483e59-4b90-4d26-8c65-df665b2536ef",
+        "timestamp": 1796382086059
+      },
+      {
+        "executionId": "e122f5a4-6226-4ab2-8e29-990cfa4be811",
+        "chatSessionId": "sess_3f483e59-4b90-4d26-8c65-df665b2536ef",
+        "timestamp": 1796382144404
+      }
+    ],
+    "9. Create property-based test harness": [
+      {
+        "executionId": "14d85168-ad32-4c89-a2b5-d82204ca36b0",
+        "chatSessionId": "sess_a75fd8e0-805b-480b-9ede-48530d1ed7cc",
+        "timestamp": 1796382183299
+      },
+      {
+        "executionId": "14d85168-ad32-4c89-a2b5-d82204ca36b0",
+        "chatSessionId": "sess_a75fd8e0-805b-480b-9ede-48530d1ed7cc",
+        "timestamp": 1796382606939
+      }
+    ],
+    "9.1 Create `tests/property-tests.html` with fast-check loaded from CDN": [
+      {
+        "executionId": "2225677b-db2d-457a-b63d-a79c2b39537b",
+        "chatSessionId": "sess_d5359875-747a-40be-9f2e-8cf904376426",
+        "timestamp": 1796382734385
+      },
+      {
+        "executionId": "2225677b-db2d-457a-b63d-a79c2b39537b",
+        "chatSessionId": "sess_d5359875-747a-40be-9f2e-8cf904376426",
+        "timestamp": 1796382948057
+      }
+    ],
+    "9.2 Implement all nine property-based tests in `tests/property-tests.html`": [
+      {
+        "executionId": "f7d7ed84-aab6-4b50-b48b-ed48009d2e05",
+        "chatSessionId": "sess_657d0b38-bc91-4270-8673-3e9f6a8c4668",
+        "timestamp": 1796383154164
+      },
+      {
+        "executionId": "f7d7ed84-aab6-4b50-b48b-ed48009d2e05",
+        "chatSessionId": "sess_657d0b38-bc91-4270-8673-3e9f6a8c4668",
+        "timestamp": 1796384071624
+      }
+    ],
+    "10. Final checkpoint — full integration verification": [
+      {
+        "executionId": "7c9c49a9-94bb-4e1a-81cb-f027bdd5384d",
+        "chatSessionId": "sess_bb1d8a2d-e356-4c41-a8e6-73f4e08b3c2a",
+        "timestamp": 1796384120531
+      },
+      {
+        "executionId": "7c9c49a9-94bb-4e1a-81cb-f027bdd5384d",
+        "chatSessionId": "sess_bb1d8a2d-e356-4c41-a8e6-73f4e08b3c2a",
+        "timestamp": 1796384401223
+      }
+    ]
+  }
+}
